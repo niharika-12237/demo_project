@@ -12,8 +12,8 @@ import { usePersistence } from "../hooks/usePersistence";
 import { useDraw } from "../hooks/useDraw";
 import { useKeyboard } from "../hooks/useKeyboard";
 
-import { setBasemap, zoomBy, type BasemapId } from "../map/map";
-import { downloadGeoJson } from "../map/geojson";
+import { setBasemap, zoomBy, type BasemapId } from "../openlayers/map";
+import { downloadGeoJson } from "../openlayers/geojson";
 
 const MapPage = (): ReactElement => {
   const targetRef = useRef<HTMLDivElement | null>(null);

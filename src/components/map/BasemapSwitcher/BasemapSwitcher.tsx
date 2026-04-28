@@ -1,7 +1,7 @@
 import type { ReactElement } from "react";
 
 import { Wrapper, Pill } from "./BasemapSwitcher.styles";
-import type { BasemapId } from "../../../map/map";
+import type { BasemapId } from "../../../openlayers/map";
 
 type Props = {
   onChange: (which: BasemapId) => void;

@@ -4,7 +4,7 @@ import { TbLine, TbPolygon } from "react-icons/tb";
 
 import ToolButton from "../../ui/ToolButton";
 import { Wrapper } from "./DrawToolbar.styles";
-import type { DrawType } from "../../../map/draw";
+import type { DrawType } from "../../../openlayers/draw";
 
 type Props = {
   onDraw: (type: DrawType) => void;

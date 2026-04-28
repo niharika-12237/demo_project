@@ -9,8 +9,8 @@ import {
   createSatelliteLayer,
   createVectorLayers,
   type VectorBundle,
-} from "../map/layers";
-import { createMap } from "../map/map";
+} from "../openlayers/layers";
+import { createMap } from "../openlayers/map";
 
 export type MapBundle = {
   map: OLMap;

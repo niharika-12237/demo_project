@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 
-import type { VectorBundle } from "../map/layers";
-import { loadFeatures, subscribeAutosave } from "../map/storage";
+import type { VectorBundle } from "../openlayers/layers";
+import { loadFeatures, subscribeAutosave } from "../openlayers/storage";
 
 /**
  * Loads any saved features from localStorage as soon as `vectors` is ready,

@@ -7,9 +7,9 @@ import {
   createDraw,
   removeDraw,
   type DrawType,
-} from "../map/draw";
-import { saveFeatures } from "../map/storage";
-import type { VectorBundle } from "../map/layers";
+} from "../openlayers/draw";
+import { saveFeatures } from "../openlayers/storage";
+import type { VectorBundle } from "../openlayers/layers";
 
 export type DrawController = {
   start: (type: DrawType) => void;

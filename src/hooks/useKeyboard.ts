@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import type OLMap from "ol/Map";
 import type DragPan from "ol/interaction/DragPan";
 
-import { attachKeyboardControls } from "../map/keyboard";
+import { attachKeyboardControls } from "../openlayers/keyboard";
 
 /**
  * Attaches global keyboard shortcuts (arrow pan, Ctrl+P toggle, Escape) once
