@@ -28,7 +28,7 @@ export const createMap = (
       zoom: DEFAULT_ZOOM,
     }),
     controls: [],
-    interactions: defaultInteractions({ dragPan: false }),
+    interactions: defaultInteractions({ dragPan: false, doubleClickZoom: false }),
   });
 
   map.addInteraction(dragPan);

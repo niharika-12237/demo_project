@@ -1,13 +1,13 @@
 import styled from "styled-components";
 
-export const ToolButtonBase = styled.button`
+export const ToolButtonBase = styled.button<{ $active?: boolean }>`
   position: relative;
   width: 34px;
   height: 34px;
   padding: 6px;
   border: none;
-  background: #1f1f1f;
-  color: #fff;
+  background: ${(p) => (p.$active ? "#facc15" : "#1f1f1f")};
+  color: ${(p) => (p.$active ? "#1f1f1f" : "#fff")};
   font-size: 14px;
   font-weight: bold;
   cursor: pointer;
@@ -27,7 +27,7 @@ export const ToolButtonBase = styled.button`
   }
 
   &:hover {
-    background: #2a2a2a;
+    background: ${(p) => (p.$active ? "#eab308" : "#2a2a2a")};
   }
 
   &[data-tooltip]::after {

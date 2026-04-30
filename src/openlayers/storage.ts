@@ -4,6 +4,7 @@ import type VectorSource from "ol/source/Vector";
 import { STORAGE_KEY } from "./constants";
 import { featuresToGeoJson, parseGeoJsonFeatures } from "./geojson";
 import type { VectorBundle } from "./layers";
+import { ALL_FEATURE_EVENTS, onFeatureEvent } from "../events/featureBus";
 
 const sourceForFeature = (
   feature: Feature,
@@ -37,15 +38,15 @@ export const clearStorage = (): void => {
 };
 
 /**
- * Subscribe to feature additions on every vector source and persist on each
- * change. Returns a cleanup that removes all listeners.
+ * Subscribe to the feature event bus and persist on every mutation
+ * (add / change / remove / clear). Returns a cleanup that removes
+ * all listeners.
  *
- * Call AFTER `loadFeatures` so initial hydration doesn't trigger a save per
- * feature.
+ * Call AFTER `loadFeatures` so initial hydration doesn't trigger a
+ * save per loaded feature.
  */
 export const subscribeAutosave = (vectors: VectorBundle): (() => void) => {
   const handler = () => saveFeatures(vectors);
-  const sources = [vectors.pointSource, vectors.lineSource, vectors.polygonSource];
-  sources.forEach((s) => s.on("addfeature", handler));
-  return () => sources.forEach((s) => s.un("addfeature", handler));
+  const offs = ALL_FEATURE_EVENTS.map((name) => onFeatureEvent(name, handler));
+  return () => offs.forEach((off) => off());
 };
