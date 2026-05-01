@@ -1,46 +1,68 @@
-# Getting Started with Create React App
+# Map App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A browser-based map for drawing **points**, **lines**, and **polygons** on top of OpenStreetMap-style basemaps. Features persist in **localStorage**, can be **exported as GeoJSON**, and can be **selected and moved** with a dedicated multi-select mode.
 
-## Available Scripts
+Built with **React**, **TypeScript**, **OpenLayers**, and **styled-components** (Create React App).
 
-In the project directory, you can run:
+---
 
-### `npm start`
+## Quick start
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+```bash
+npm install
+npm start
+```
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+Open [http://localhost:3000](http://localhost:3000).
 
-### `npm test`
+Other scripts:
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+| Command | Purpose |
+|--------|---------|
+| `npm run build` | Production bundle → **`build/`** folder |
+| `npm test` | Run tests |
 
-### `npm run build`
+---
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## What’s implemented
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+A full checklist of behavior, shortcuts, and architecture lives in **[docs/FEATURES.md](./docs/FEATURES.md)**.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Short summary:
 
-### `npm run eject`
+- Draw point / line / polygon (one active tool at a time).
+- Multi-select: click to select and drag, box-drag to select many, click empty to clear.
+- With **no** tool selected: **double-click** a feature to enable multi-select and select that feature.
+- Basemap switch (OSM / satellite-style tiles), zoom controls, clear map, export GeoJSON.
+- Autosave / reload from **localStorage** (`map-data`).
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+---
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Project layout
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+```text
+src/
+  pages/MapPage.tsx     Main screen — wires hooks and UI
+  hooks/                Map mount, tools, selection, persistence, keyboard, ambient activate
+  tools/                Tool registry (draw + multi-select)
+  openlayers/           Map, layers, GeoJSON, storage, interactions helpers
+  events/featureBus.ts  Custom events for persistence and future subscribers
+  components/           Map shell, toolbar, controls
+docs/
+  FEATURES.md           User-facing feature list (submit alongside README)
+  Translate/            Requirement & implementation plan for translate / tools
+```
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+---
 
-## Learn More
+## Documentation
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+- **[docs/FEATURES.md](./docs/FEATURES.md)** — Implemented features and how to use them.
+- **[docs/Translate/requirement.md](./docs/Translate/requirement.md)** — Original translate / interaction requirements.
+- **[docs/Translate/implementation-plan.md](./docs/Translate/implementation-plan.md)** — Architecture and design notes (tool registry, event bus, selection).
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+---
+
+## Learn More (CRA)
+
+This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app). See the [CRA documentation](https://facebook.github.io/create-react-app/docs/getting-started) for generic tooling topics (testing, deployment, eject).
