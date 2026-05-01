@@ -3,8 +3,8 @@ import { drawPointTool } from "./drawPoint";
 import { drawPolygonTool } from "./drawPolygon";
 import { multiSelectTool } from "./multiSelect";
 
-// Single-feature select is NOT a toolbar tool — it's exposed ambiently
-// via `useAmbientSelect` (double-click any feature to select + drag).
+// Single-feature entry is NOT a toolbar button — default state uses
+// `useAmbientActivate` (double-click a feature → Multi-Select turns on).
 export const defaultTools = [
   drawPointTool,
   drawLineTool,

@@ -15,10 +15,12 @@ export const drawLineTool: Tool = {
 
     draw.on("drawend", (event) => {
       const id = String(event.feature.getId() ?? "");
-      dispatchFeatureEvent("map:feature-added", {
-        source: "draw",
-        ids: id ? [id] : [],
-      });
+      queueMicrotask(() =>
+        dispatchFeatureEvent("map:feature-added", {
+          source: "draw",
+          ids: id ? [id] : [],
+        })
+      );
     });
 
     return {

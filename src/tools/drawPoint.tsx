@@ -15,10 +15,13 @@ export const drawPointTool: Tool = {
 
     draw.on("drawend", (event) => {
       const id = String(event.feature.getId() ?? "");
-      dispatchFeatureEvent("map:feature-added", {
-        source: "draw",
-        ids: id ? [id] : [],
-      });
+      // OL fires drawend before addFeature(); defer so autosave reads sources with the new feature.
+      queueMicrotask(() =>
+        dispatchFeatureEvent("map:feature-added", {
+          source: "draw",
+          ids: id ? [id] : [],
+        })
+      );
     });
 
     return {
